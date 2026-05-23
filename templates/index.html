@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Success Prediction System — AI-Powered</title>
+    <meta name="description" content="AI-powered prediction system that determines whether a student is likely to graduate or dropout, with clear explainable reasoning.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-chip"><span class="dot"></span> AI-Powered Engine</div>
+        <h1>&#x1F393; Student Success Prediction System</h1>
+        <p>AI-powered academic risk analysis</p>
+    </header>
+
+    <!-- ===== VIEW: LANDING ===== -->
+    <div id="view-landing" class="view active">
+        <div class="mode-grid">
+            <div class="mode-card" onclick="showView('view-single')" id="card-single">
+                <span class="mode-icon">&#x1F464;</span>
+                <div class="mode-title">Check One Student</div>
+                <div class="mode-desc">Enter details for a single student and get an instant AI prediction with explainable reasoning.</div>
+            </div>
+            <div class="mode-card" onclick="showView('view-bulk')" id="card-bulk">
+                <span class="mode-icon">&#x1F4CA;</span>
+                <div class="mode-title">Upload Excel File</div>
+                <div class="mode-desc">Upload a spreadsheet with multiple students and instantly identify all at-risk students.</div>
+                <span class="mode-badge">&#x2728; New</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== VIEW: SINGLE STUDENT ===== -->
+    <div id="view-single" class="view">
+        <main class="card">
+            <form id="form" onsubmit="return false">
+                <div class="form-grid">
+                    <div class="form-row">
+                        <div class="field">
+                            <label><span class="ico">&#x1F464;</span> Age at Enrollment</label>
+                            <input type="number" id="age" placeholder="e.g. 18" step="any" required min="15" max="70">
+                        </div>
+                        <div class="field">
+                            <label><span class="ico">&#x1F4CB;</span> Admission Grade</label>
+                            <input type="number" id="admission_grade" placeholder="e.g. 142.5" step="any" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="field">
+                            <label><span class="ico">&#x1F4D8;</span> 1st Sem Subjects Passed</label>
+                            <input type="number" id="sem1_passed" placeholder="e.g. 5" step="any" required min="0">
+                        </div>
+                        <div class="field">
+                            <label><span class="ico">&#x1F4D7;</span> 2nd Sem Subjects Passed</label>
+                            <input type="number" id="sem2_passed" placeholder="e.g. 6" step="any" required min="0">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label><span class="ico">&#x1F4B3;</span> Financial Dues Status</label>
+                        <div class="select-wrap">
+                            <select id="debtor" required>
+                                <option value="" disabled selected>Select status…</option>
+                                <option value="0">No (Clear)</option>
+                                <option value="1">Yes (Pending dues)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn" id="predictBtn" onclick="predict()">
+                    <span class="btn-label">&#x1F52E; Predict Outcome</span>
+                    <span class="btn-loading">Analyzing…</span>
+                    <div class="spinner"></div>
+                </button>
+            </form>
+            <div id="output"></div>
+            <button class="btn btn-secondary" onclick="showView('view-landing')">&#x2190; Back to Home</button>
+        </main>
+    </div>
+
+    <!-- ===== VIEW: BULK UPLOAD ===== -->
+    <div id="view-bulk" class="view">
+        <main class="card">
+            <div class="upload-zone" id="uploadZone">
+                <span class="upload-icon">&#x1F4C1;</span>
+                <div class="upload-title">Drop your Excel file here</div>
+                <div class="upload-hint">or <strong>click to browse</strong> &middot; .xlsx / .xls</div>
+                <input type="file" id="fileInput" accept=".xlsx,.xls">
+                <div class="file-name" id="fileName"></div>
+            </div>
+
+            <div class="format-hint">
+                <strong>Expected columns:</strong>
+                <code>name</code> (optional),
+                <code>age</code>,
+                <code>admission_grade</code>,
+                <code>sem1_passed</code>,
+                <code>sem2_passed</code>,
+                <code>debtor</code> (0 or 1)
+            </div>
+
+            <button class="btn" id="bulkBtn" onclick="predictBulk()" disabled>
+                <span class="btn-label">&#x1F50D; Analyze All Students</span>
+                <span class="btn-loading">Processing…</span>
+                <div class="spinner"></div>
+            </button>
+
+            <div id="bulkOutput"></div>
+            <button class="btn btn-secondary" onclick="showView('view-landing')">&#x2190; Back to Home</button>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        Built with FastAPI &amp; Scikit-Learn · Explainable AI
+    </footer>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
